@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Login from "./components/login";
+import Register from "./components/register";
+import TodoList from "./components/todoList";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+    const [user, setUser] = useState(localStorage.getItem("token") ? "User" :null);
+    const [view, setView] = useState("login");
+
+    const logout = () => {
+        localStorage.removeItem("token");
+        setUser(null);
+    };
+
+    if (!user) {
+        return (
+            <div>
+                {view === "login" ? <Login setUser={setUser} /> : <Register />}
+                <button onClick={() => setView(view === "login" ? "register" : "login")}>
+                    {view === "login" ? "Go to Register" : "Go to Login"}
+                </button>
+            </div>
+        );
+    }
+
+    return (
+        <div>
+            <button onClick={logout}>Logout</button>
+            <TodoList />
+        </div>
+    );
 }
-
-export default App;
