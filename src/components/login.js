@@ -1,7 +1,8 @@
 import { useState } from "react";
 import api from "../api/axios";
+import "../App.css";
 
-export default function Login({serUser}) {
+export default function Login({setUser}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -19,10 +20,10 @@ export default function Login({serUser}) {
     return (
         <div>
             <h2>Login</h2>
-            <input placeholder="Username" onChange={e => setUsername(e.target.value)}/>
-            <input placeholder="Password" type="password" onChange={e => setPassword(e.target.value)}/>
+            <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)}/>
+            <input placeholder="Password" value={password} type="password" onChange={e => setPassword(e.target.value)}/>
+            {error && <p style={{color: "red"}}>{error}</p>}
             <button onClick={handeLogin}>Login</button>
-            {error && <P style={{color: "red"}}>{error}</P>}
         </div>
     );
 }

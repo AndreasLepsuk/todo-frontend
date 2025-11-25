@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "../api/axios";
+import "../App.css";
 
 export default function Register() {
     const [username, setUsername] = useState("");
@@ -20,8 +21,8 @@ export default function Register() {
             <h2>Register</h2>
             <input placeholder="Username" onChange={e => setUsername(e.target.value)}/>
             <input placeholder="Password" type="password" onChange={e => setPassword(e.target.value)}/>
+            <p style={{color: "red"}}>{message}</p>
             <button onClick={handleRegister}>Register</button>
-            <p>{message}</p>
         </div>
     );
 }

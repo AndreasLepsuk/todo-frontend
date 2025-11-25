@@ -1,0 +1,100 @@
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #e6e6e6;
+  color: #333;
+  margin: 5rem;
+  padding: 1rem;
+}
+
+.container {
+  max-width: 480px;
+  margin: 60px auto;
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2d3748;
+}
+
+input {
+  width: 100%;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 1rem;
+  border: 1px solid #afafaf;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #4f46e5;
+}
+
+button {
+  display: inline-block;
+  background-color: #4f46e5;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  margin: 5px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.task-delete-btn {
+  display: inline-block;
+  background-color: #4f46e5;
+  border: none;
+  color: white;
+  margin-left: 2rem;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #31279c;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 10px 20rem;
+  list-style: none;
+  display: grid;
+  gap: 6px;    
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 6px 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.todo-item span {
+  cursor: pointer;
+}
+
+.todo-text {
+  position: relative;
+}
+
+.completed .todo-text {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 60%;
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    color: rgba(0, 128, 0, 0.514);
+}
